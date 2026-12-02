@@ -16,7 +16,10 @@ jobs:
         shell: cmd
       - run: build.bat
         shell: cmd
+      - name: Build single Setup.exe installer
+        run: iscc installer.iss
+        shell: cmd
       - uses: actions/upload-artifact@v4
         with:
-          name: Chalk-windows
-          path: Chalk/dist/Chalk
+          name: Chalk-Installer
+          path: Chalk/installer_output/Chalk_Setup.exe
