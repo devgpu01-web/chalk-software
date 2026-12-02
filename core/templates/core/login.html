@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Sign in · Chalk</title>
+<style>
+:root{--ink:#1D1D1F;--ink2:#6E6E73;--blue:#0066CC;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}body{margin:0;font:400 15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.wrap{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}
+.art{position:relative;overflow:hidden;background:#1D1D1F;color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:space-between}
+.art::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1px);background-size:24px 24px;-webkit-mask-image:radial-gradient(ellipse at 60% 50%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 60% 50%,#000 20%,transparent 75%)}
+.art>*{position:relative}
+.brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:17px}.brand i{width:36px;height:36px;border-radius:10px;background:#fff;color:var(--ink);display:grid;place-items:center;font-style:normal}
+.art h2{font-size:42px;line-height:1.08;letter-spacing:-.03em;font-weight:600;margin:0;max-width:460px}.art p{color:#A1A1A6;max-width:400px;margin:16px 0 0}
+.stage{position:relative;height:300px;margin:24px 0}
+.fc{position:absolute;background:#fff;color:var(--ink);border-radius:16px;padding:16px 18px;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:float 7s ease-in-out infinite;width:260px}
+.fc small{color:var(--ink2);display:block}.fc b{font-size:22px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.p{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:600}.ok{background:#DCFCE7;color:#15803D}.no{background:#FEE2E2;color:#B91C1C}
+.bar{height:8px;border-radius:9px;background:#FEF3C7;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;width:68%;background:#15803D;border-radius:9px;animation:grow 1.4s var(--ease) .4s both}
+.f1{left:0;top:0}.f2{left:150px;top:96px;animation-delay:-2s}.f3{left:30px;top:200px;animation-delay:-4s;width:240px}
+.side{background:#F5F5F7;display:flex;align-items:center;justify-content:center;padding:32px}
+.form{width:min(380px,100%);animation:rise .7s var(--ease) both}
+.form h1{font-size:30px;letter-spacing:-.025em;margin:0}.form .sub{color:var(--ink2);margin:6px 0 28px}
+label{display:block;font-size:13px;font-weight:500;color:var(--ink2);margin:0 0 6px}.in{position:relative;margin-bottom:18px}
+input.f{width:100%;min-height:48px;padding:0 14px;border:1px solid rgba(0,0,0,.14);border-radius:12px;background:#fff;font:inherit;color:var(--ink);transition:all 160ms var(--ease)}
+input.f:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px rgba(0,102,204,.16)}
+.eye{position:absolute;right:6px;top:24px;height:44px;min-width:44px;border:0;background:none;color:var(--ink2);font:500 13px inherit;font-family:inherit;cursor:pointer}
+.go{width:100%;min-height:48px;border:0;border-radius:12px;background:var(--ink);color:#fff;font:500 15px inherit;font-family:inherit;cursor:pointer;transition:all 200ms var(--ease)}
+.go:hover{background:#333336}.go:active{transform:scale(.98)}.go[disabled]{opacity:.6}
+.err{background:#FEE2E2;color:#B91C1C;border-radius:12px;padding:12px 14px;margin-bottom:18px;font-weight:500;animation:shake .4s var(--ease)}
+.foot{color:var(--ink2);font-size:13px;margin-top:22px;text-align:center}
+@keyframes float{50%{transform:translateY(-12px)}}@keyframes grow{from{width:0}}@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.art{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><div class="wrap">
+<section class="art"><div class="brand"><i>C</i>Chalk</div>
+ <div><h2>Run your classes, not your spreadsheets.</h2><p>Attendance, fees and report cards in one calm place, with WhatsApp updates to parents in a single tap.</p></div>
+ <div class="stage" aria-hidden="true">
+  <div class="fc f1"><small>Attendance · Class 10 Maths</small><b>18 present</b> <span class="p no">2 absent</span></div>
+  <div class="fc f2"><small>Collected this month</small><b>₹30,500</b><div class="bar"><i></i></div></div>
+  <div class="fc f3"><small>Weekly Test 2 · Aarav Patel</small><b>86%</b> <span class="p ok">Report card sent</span></div></div>
+ <small style="color:#6E6E73">Private to your institute. Sign-in required.</small></section>
+<section class="side"><form class="form" method="post" onsubmit="b.disabled=true;b.textContent='Signing in…'">{% csrf_token %}
+ <h1>Welcome back</h1><p class="sub">Sign in to manage your institute.</p>
+ {% if form.errors %}<div class="err" role="alert">{{ form.non_field_errors.0|default:"Incorrect username or password." }}</div>{% endif %}
+ <input type="hidden" name="next" value="{{ next }}">
+ <div class="in"><label for="u">Username</label><input class="f" id="u" name="username" value="{{ form.username.value|default:'' }}" autocomplete="username" autofocus required></div>
+ <div class="in"><label for="p">Password</label><input class="f" id="p" type="password" name="password" autocomplete="current-password" required style="padding-right:64px">
+  <button type="button" class="eye" onclick="p.type=p.type=='password'?'text':'password';this.textContent=p.type=='password'?'Show':'Hide'">Show</button></div>
+ <button class="go" id="b">Sign in</button>
+ <p class="foot">Forgot your password? Ask your administrator to reset it.</p></form></section></div></body></html>

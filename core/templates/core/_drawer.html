@@ -1,0 +1,11 @@
+<div class="ov" onclick="if(event.target===this)this.remove()">
+ <div class="panel">
+  <div class="flex justify-between items-center mb-6"><h2 class="text-xl font-semibold capitalize">{{ title }}</h2>
+   <button class="btn ghost" onclick="this.closest('.ov').remove()">Close</button></div>
+  <form hx-post="{{ action }}" hx-target="#drawer" hx-swap="innerHTML" class="space-y-4">
+   {% for f in form %}<div><label class="meta block mb-1">{{ f.label }}</label>{{ f }}
+    {% for e in f.errors %}<div style="color:#B91C1C;font-size:13px">{{ e }}</div>{% endfor %}</div>{% endfor %}
+   <button class="btn w-full">Save</button>
+  </form>
+ </div>
+</div>

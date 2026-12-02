@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{% if mid %}Activate{% else %}Set up{% endif %} · Chalk</title>
+<style>
+:root{--ink:#1D1D1F;--ink2:#6E6E73;--blue:#0066CC;--ease:cubic-bezier(.22,1,.36,1)}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#F5F5F7;color:var(--ink);padding:24px;font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif}
+.c{width:min(460px,100%);background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:20px;padding:32px;box-shadow:0 1px 2px rgba(0,0,0,.03);animation:r .6s var(--ease) both}
+.m{display:flex;align-items:center;gap:10px;font-weight:600;margin-bottom:24px}.m i{width:34px;height:34px;border-radius:10px;background:var(--ink);color:#fff;display:grid;place-items:center;font-style:normal}
+h1{font-size:26px;letter-spacing:-.02em;margin:0 0 6px}p{color:var(--ink2);margin:0 0 20px}
+.id{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#F5F5F7;border-radius:12px;padding:14px 16px;font:600 18px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;margin-bottom:22px}
+label{display:block;font-size:13px;font-weight:500;color:var(--ink2);margin:14px 0 6px}
+input,textarea{width:100%;padding:12px 14px;border:1px solid rgba(0,0,0,.14);border-radius:12px;font:inherit}input:focus,textarea:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px rgba(0,102,204,.16)}
+button{min-height:48px;border:0;border-radius:12px;background:var(--ink);color:#fff;font:500 15px inherit;font-family:inherit;padding:0 18px;cursor:pointer;transition:all 200ms var(--ease)}button:active{transform:scale(.98)}
+.w{width:100%;margin-top:20px}.g{background:#fff;color:var(--ink);border:1px solid rgba(0,0,0,.14);min-height:36px;font-size:13px}
+.e{background:#FEE2E2;color:#B91C1C;border-radius:12px;padding:12px 14px;margin-bottom:16px;font-weight:500}.h{font-size:13px;color:var(--ink2);margin-top:8px}
+@keyframes r{from{opacity:0;transform:translateY(12px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><div class="c"><div class="m"><i>C</i>Chalk</div>
+{% if mid %}
+ <h1>Activate this computer</h1><p>Send this Machine ID to your provider. They will reply with an activation key.</p>
+ <div class="id"><span id="mid">{{ mid }}</span><button class="g" type="button" onclick="navigator.clipboard.writeText(mid.textContent);this.textContent='Copied'">Copy</button></div>
+ {% if err %}<div class="e">{{ err }}</div>{% endif %}
+ <form method="post">{% csrf_token %}<label for="k">Activation key</label><textarea id="k" name="key" rows="4" required placeholder="Paste the key here"></textarea>
+ <button class="w">Activate</button></form><p class="h">The key works only on this computer.</p>
+{% else %}
+ <h1>Create your account</h1><p>This is the owner login for Chalk on this computer.</p>
+ {% if form.errors %}<div class="e">{% for f in form %}{% for e in f.errors %}{{ e }} {% endfor %}{% endfor %}</div>{% endif %}
+ <form method="post">{% csrf_token %}<label>Username</label>{{ form.username }}<label>Password</label>{{ form.password1 }}<label>Confirm password</label>{{ form.password2 }}
+ <button class="w">Create account</button></form>
+{% endif %}</div></body></html>

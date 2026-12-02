@@ -1,0 +1,8 @@
+<div class="fr">
+ <div class="who"><span class="av">{{ r.i.student.name|slice:":1" }}</span><div>
+  <div class="font-medium truncate">{{ r.i.student.name }}</div>
+  <div class="meta">{{ r.i.title }} · due <span class="num">{{ r.i.due_date|date:"d M" }}</span>{% for p in r.i.payments.all %} · <a class="lnk" target="_blank" title="Download receipt" href="{% url 'receipt' p.pk %}">{{ p.receipt_no }}</a>{% endfor %}</div></div></div>
+ <div class="num" style="text-align:right"><div class="font-semibold">₹{{ r.i.balance|floatformat:0 }}</div><div class="meta">of ₹{{ r.i.amount|floatformat:0 }}</div></div>
+ <div class="st"><span class="b b-{{ r.i.status }}">{{ r.i.status|title }}</span>{% if r.i.status == 'overdue' %}<div class="meta num" style="color:#B91C1C;margin-top:4px">{{ r.late }} day{{ r.late|pluralize }} late</div>{% endif %}</div>
+ <div class="acts">{% if r.i.balance > 0 %}<a class="btn wa sm" target="_blank" href="{{ r.wa }}">Remind</a><button class="btn sm" hx-get="{% url 'pay' r.i.pk %}" hx-target="#drawer">Record payment</button>{% endif %}</div>
+</div>

@@ -1,0 +1,11 @@
+CHALK - Quick guide
+===================
+1. Copy the Chalk folder to C:\Chalk and make a desktop shortcut to Chalk.exe.
+2. Double-click it. If Windows says "protected your PC", click More info, then Run anyway.
+3. The first time, a page shows a Machine ID. Copy it and send it to your provider.
+4. Paste the activation key you receive and click Activate. Then create your owner username and password.
+5. Next time, just double-click Chalk and sign in. It works without internet.
+
+Your data stays on this computer (%LOCALAPPDATA%\Chalk).
+Every week, open "Data & backup" and download a backup, then copy it to a pen drive.
+To close the program, use "Close Chalk" on the Data & backup page.

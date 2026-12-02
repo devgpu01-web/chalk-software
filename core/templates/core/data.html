@@ -1,0 +1,16 @@
+{% extends 'core/base.html' %}{% block content %}
+<div><h1>Data &amp; backup</h1><p class="meta mt-1">Everything is stored on this computer and works fully offline.</p></div>
+<div class="grid md:grid-cols-2 gap-6 mt-6 items-start">
+ <div class="card"><h2>Download Excel</h2><p class="meta mt-1">Pick a month. Includes students, batches and fees, plus that month's payments, attendance and marks.</p>
+  <form method="get" action="{% url 'export' %}" class="flex gap-2 mt-4"><input class="field num" type="month" name="month" value="{{ month }}"><button class="btn">Download</button></form></div>
+ <div class="card"><h2>Upload Excel</h2><p class="meta mt-1">Restore or merge data from a Chalk Excel file. Existing records are updated, nothing is duplicated.</p>
+  <form method="post" action="{% url 'import' %}" enctype="multipart/form-data" class="flex gap-2 mt-4">{% csrf_token %}<input class="field" type="file" name="file" accept=".xlsx" required><button class="btn">Upload</button></form></div>
+ <div class="card"><div class="flex justify-between items-center"><div><h2>Backups</h2><p class="meta">Automatic once a day. The latest 30 are kept.</p></div>
+  <form method="post" action="{% url 'backup_now' %}">{% csrf_token %}<button class="btn ghost sm">Back up now</button></form></div>
+  <div class="list mt-2">{% for f in dbs %}<div class="row"><div class="grow num meta">{{ f.name }}</div><a class="btn ghost sm" href="{% url 'get_file' 'db' f.name %}">Download</a></div>{% empty %}<div class="empty">No backups yet.</div>{% endfor %}</div></div>
+ <div class="card"><h2>Monthly Excel snapshots</h2><p class="meta">Created automatically for every month you use Chalk.</p>
+  <div class="list mt-2">{% for f in xls %}<div class="row"><div class="grow num meta">{{ f.name }}</div><a class="btn ghost sm" href="{% url 'get_file' 'xlsx' f.name %}">Download</a></div>{% empty %}<div class="empty">None yet.</div>{% endfor %}</div></div>
+</div>
+<div class="card mt-6 flex justify-between items-center flex-wrap gap-3"><div><h2>Storage location</h2><p class="meta num" style="word-break:break-all">{{ path }}</p><p class="meta">Copy backups to a pen drive regularly for extra safety.</p></div>
+ <form method="post" action="{% url 'quit' %}">{% csrf_token %}<button class="btn ghost">Close Chalk</button></form></div>
+{% endblock %}

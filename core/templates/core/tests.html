@@ -1,0 +1,9 @@
+{% extends 'core/base.html' %}{% block content %}
+<div class="flex justify-between items-end flex-wrap gap-3"><div><h1>Marks</h1><p class="meta mt-1">Weekly tests. Open one to enter marks and send report cards.</p></div>
+ <button class="btn" hx-get="{% url 'drawer' 'test' %}" hx-target="#drawer">New test</button></div>
+<div class="grid md:grid-cols-2 xl:grid-cols-3 gap-4 mt-6">
+{% for t in tests %}<a class="card lift block" style="text-decoration:none;color:inherit" href="{% url 'marks_entry' t.pk %}">
+ <div class="flex justify-between"><span class="b b-ok">{{ t.subject }}</span><span class="meta num">{{ t.date|date:"d M Y" }}</span></div>
+ <h2 class="mt-3">{{ t.title }}</h2><div class="meta mt-1">{{ t.batch.name }}</div>
+ <div class="flex justify-between mt-5 pt-4" style="border-top:1px solid var(--line)"><span class="meta num">Max {{ t.max_marks }} marks</span><b style="color:var(--blue)">Enter marks →</b></div></a>
+{% empty %}<div class="card empty md:col-span-2">No tests yet. Create your first weekly test.</div>{% endfor %}</div>{% endblock %}

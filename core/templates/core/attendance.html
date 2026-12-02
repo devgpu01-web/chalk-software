@@ -1,0 +1,17 @@
+{% extends 'core/base.html' %}{% block content %}
+<div><h1>Attendance</h1><p class="meta mt-1">Everyone starts Present. Tap only the students who are absent.</p></div>
+<form method="get" class="flex gap-3 flex-wrap mt-6">
+ <select name="batch" class="field" style="width:auto;min-width:220px" onchange="this.form.submit()"><option value="">Select a batch</option>
+ {% for x in batches %}<option value="{{ x.pk }}" {% if batch.pk == x.pk %}selected{% endif %}>{{ x.name }}</option>{% endfor %}</select>
+ <input type="date" name="date" value="{{ d|date:'Y-m-d' }}" class="field num" style="width:auto" onchange="this.form.submit()"></form>
+{% if batch %}
+<form class="card" hx-post="{% url 'attendance' %}" hx-target="#result" hx-swap="innerHTML" oninput="count()">
+ <input type="hidden" name="batch" value="{{ batch.pk }}"><input type="hidden" name="date" value="{{ d|date:'Y-m-d' }}">
+ <div class="list">{% for s,absent in rows %}<div class="row"><div class="who grow"><span class="av">{{ s.name|slice:":1" }}</span><b style="font-weight:500">{{ s.name }}</b></div>
+  <label class="pill"><input type="checkbox" name="absent" value="{{ s.pk }}" {% if absent %}checked{% endif %}><span class="pp">Present</span><span class="pa">Absent</span></label></div>
+ {% empty %}<div class="empty">No students in this batch yet.</div>{% endfor %}</div>
+ {% if rows %}<div class="savebar frost"><div class="num"><b id="pc">0</b> present · <b id="ac" style="color:#B91C1C">0</b> absent</div><button class="btn">Save attendance</button></div>{% endif %}
+</form>
+<div id="result" class="mt-4"></div>
+<script>function count(){const a=document.querySelectorAll('input[name=absent]'),x=[...a].filter(i=>i.checked).length;ac.textContent=x;pc.textContent=a.length-x}count()</script>
+{% endif %}{% endblock %}

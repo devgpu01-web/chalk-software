@@ -1,0 +1,9 @@
+private.key
+dist/
+build/
+*.spec
+db.sqlite3
+__pycache__/
+venv/
+institute.json
+backups/

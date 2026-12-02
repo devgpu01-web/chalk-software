@@ -1,0 +1,18 @@
+{% extends 'core/base.html' %}{% block content %}
+<div><a class="meta" href="{% url 'marks' %}" style="text-decoration:none">← All tests</a><h1 class="mt-2">{{ t.title }}</h1>
+<p class="meta mt-1">{{ t.batch.name }} · {{ t.subject }} · Out of <span class="num">{{ t.max_marks }}</span></p></div>
+<div class="grid grid-cols-2 gap-4 mt-6" style="max-width:420px"><div class="card kpi"><div class="meta">Batch average</div><div class="v num" id="avg">—</div></div>
+ <div class="card kpi"><div class="meta">Entered</div><div class="v num" id="ent">0</div></div></div>
+<form method="post" class="card"><p class="meta mb-2">Type a mark and press Enter to jump to the next student.</p>{% csrf_token %}
+ <div class="list">{% for r in rows %}<div class="row"><div class="who grow"><span class="av">{{ r.s.name|slice:":1" }}</span><b style="font-weight:500">{{ r.s.name }}</b></div>
+  <input class="field num mk" style="width:96px;text-align:center" inputmode="decimal" name="m{{ r.s.pk }}" value="{{ r.score|default_if_none:''|stringformat:'s' }}" placeholder="—" aria-label="Marks for {{ r.s.name }}">
+  <span class="b pct" style="min-width:64px;justify-content:center">—</span>
+  {% if r.wa %}<a class="btn wa sm" target="_blank" href="{{ r.wa }}">Report card</a>{% endif %}</div>
+ {% empty %}<div class="empty">No students in this batch yet.</div>{% endfor %}</div>
+ {% if rows %}<div class="savebar frost"><span class="meta">Report cards appear after saving.</span><button class="btn" id="save">Save marks</button></div>{% endif %}</form>
+<script>
+const max={{ t.max_marks }},ins=[...document.querySelectorAll('.mk')],avg=document.getElementById('avg'),ent=document.getElementById('ent'),save=document.getElementById('save');
+function calc(){let tot=0,n=0;ins.forEach(i=>{const p=i.closest('.row').querySelector('.pct'),v=parseFloat(i.value);
+ if(isNaN(v)){p.textContent='—';p.className='b pct';return}const pc=v*100/max;p.textContent=pc.toFixed(1)+'%';p.className='b pct '+(pc>=75?'b-ok':pc>=40?'b-warn':'b-bad');tot+=v;n++});avg.textContent=n?(tot/n).toFixed(1):'—';ent.textContent=n+'/'+ins.length}
+ins.forEach((i,k)=>{i.addEventListener('input',calc);i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();(ins[k+1]||save).focus()}})});calc();
+</script>{% endblock %}

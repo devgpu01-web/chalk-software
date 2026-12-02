@@ -1,0 +1,16 @@
+{% extends 'core/base.html' %}{% block content %}
+<div><h1>{% if first %}Welcome. Let's set up your institute{% else %}Institute details{% endif %}</h1>
+<p class="meta mt-1">These appear on receipts and in every WhatsApp message to parents. You can change them any time.</p></div>
+<div class="grid md:grid-cols-2 gap-6 mt-6 items-start">
+ <form method="post" class="card space-y-4">{% csrf_token %}
+  <div><label class="meta block mb-1" for="n">Institute name</label><input class="field" id="n" name="name" value="{{ d.name }}" placeholder="e.g. Sunrise Coaching Classes" required autofocus></div>
+  <div><label class="meta block mb-1" for="u">UPI ID for fee payments</label><input class="field" id="u" name="upi" value="{{ d.upi }}" placeholder="e.g. sunrise@okicici" required></div>
+  <button class="btn w-full">Save and continue</button></form>
+ <div class="card"><h2>How a fee reminder will look</h2><p class="meta mt-1">Parents receive this on WhatsApp.</p>
+  <div class="mt-4 num" style="background:#DCFCE7;color:#14532D;border-radius:14px;padding:14px 16px;line-height:1.5" id="pv"></div></div>
+</div>
+<script>
+const n=document.getElementById('n'),u=document.getElementById('u'),pv=document.getElementById('pv');
+function show(){pv.textContent='Dear Parent, fee reminder for Aarav Patel: \u20b91500 is due on 05 Dec 2026. Please pay via UPI: '+(u.value||'your-upi-id')+'. Thank you, '+(n.value||'Your Institute')}
+n.oninput=u.oninput=show;show();
+</script>{% endblock %}

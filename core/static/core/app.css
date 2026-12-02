@@ -1,0 +1,44 @@
+/* Chalk utility styles (replaces the Tailwind runtime; no internet or build step needed) */
+*,::before,::after{box-sizing:border-box;border-width:0;border-style:solid}
+html{line-height:1.5;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,ul,ol,figure,blockquote,dl,dd{margin:0}
+a{color:inherit;text-decoration:inherit}
+button,input,select,textarea{font-family:inherit;font-size:100%;color:inherit;margin:0}
+button{background:transparent;cursor:pointer}
+img,svg{display:block;max-width:100%}
+kbd{font-family:ui-monospace,Menlo,Consolas,monospace}
+[hidden]{display:none!important}
+.hidden{display:none}.block{display:block}.flex{display:flex}.grid{display:grid}
+.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.grow{flex-grow:1}.flex-1{flex:1 1 0%}
+.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}
+.justify-between{justify-content:space-between}
+.fixed{position:fixed}.sticky{position:sticky}.relative{position:relative}
+.top-0{top:0}.bottom-0{bottom:0}.left-0{left:0}.inset-x-0{left:0;right:0}.inset-y-0{top:0;bottom:0}.z-40{z-index:40}
+.mx-auto{margin-left:auto;margin-right:auto}.mt-auto{margin-top:auto}
+.w-60{width:15rem}.w-full{width:100%}
+.text-lg{font-size:1.125rem;line-height:1.75rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-2xl{font-size:1.5rem;line-height:2rem}
+.font-medium{font-weight:500}.font-semibold{font-weight:600}.text-right{text-align:right}.text-center{text-align:center}
+.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.capitalize{text-transform:capitalize}
+.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gap-1{gap:.25rem}
+.gap-2{gap:.5rem}
+.gap-3{gap:.75rem}
+.gap-4{gap:1rem}
+.gap-6{gap:1.5rem}
+.mb-1{margin-bottom:.25rem}
+.mb-2{margin-bottom:.5rem}
+.mb-4{margin-bottom:1rem}
+.mb-6{margin-bottom:1.5rem}
+.mt-1{margin-top:.25rem}
+.mt-2{margin-top:.5rem}
+.mt-3{margin-top:.75rem}
+.mt-4{margin-top:1rem}
+.mt-5{margin-top:1.25rem}
+.mt-6{margin-top:1.5rem}
+.mt-10{margin-top:2.5rem}
+.p-4{padding:1rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}
+.py-4{padding-top:1rem;padding-bottom:1rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pt-3{padding-top:.75rem}.pt-4{padding-top:1rem}.pb-28{padding-bottom:7rem}
+.space-y-4>:not([hidden])~:not([hidden]){margin-top:1rem}
+@media(min-width:768px){.md\:px-8{padding-left:2rem;padding-right:2rem}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:col-span-2{grid-column:span 2/span 2}}
+@media(min-width:1024px){.lg\:flex{display:flex}.lg\:hidden{display:none}.lg\:ml-60{margin-left:15rem}.lg\:pb-12{padding-bottom:3rem}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:col-span-2{grid-column:span 2/span 2}}
+@media(min-width:1280px){.xl\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.xl\:col-span-2{grid-column:span 2/span 2}}

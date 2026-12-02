@@ -1,0 +1,29 @@
+{% extends 'core/base.html' %}{% block content %}
+<div><h1 id="gr">Dashboard</h1><p class="meta mt-1">{% now "l, j F Y" %} · here's how your institute is doing</p></div>
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+ <div class="card kpi lift"><div class="lbl meta"><i class="dot" style="background:#15803D"></i>Collected this month</div><div class="v num" data-count="{{ collected|floatformat:0 }}" data-prefix="₹">₹{{ collected|floatformat:0 }}</div></div>
+ <div class="card kpi lift"><div class="lbl meta"><i class="dot" style="background:#B45309"></i>Pending dues</div><div class="v num" data-count="{{ pending|floatformat:0 }}" data-prefix="₹">₹{{ pending|floatformat:0 }}</div></div>
+ <div class="card kpi lift"><div class="lbl meta"><i class="dot" style="background:#0066CC"></i>Attendance today</div><div class="v num" data-count="{{ att }}" data-suffix="%">{{ att }}%</div></div>
+ <div class="card kpi lift"><div class="lbl meta"><i class="dot" style="background:#6E6E73"></i>Active students</div><div class="v num" data-count="{{ active }}">{{ active }}</div></div>
+</div>
+<div class="card mt-6">
+ <div class="flex justify-between items-center mb-4"><div><h2>Overdue fees</h2><p class="meta">Oldest first. Remind the parent or record a payment.</p></div>
+  <a class="btn ghost sm" href="{% url 'fees' %}?status=overdue">View all</a></div>
+ <div class="list">
+  {% if rows %}<div class="fr fh"><div>Student</div><div style="text-align:right">Balance</div><div>Status</div><div>Actions</div></div>{% endif %}
+  {% for r in rows %}{% include 'core/_fee_row.html' %}{% empty %}<div class="empty"><b class="block" style="color:var(--ink)">All caught up</b>No overdue fees right now.</div>{% endfor %}</div>
+</div>
+<div class="grid md:grid-cols-2 gap-6 mt-6 items-start">
+ <div class="card"><h2>Monthly collection</h2>
+  <div class="flex justify-between items-end mt-4"><div class="num text-2xl font-semibold">{{ prog }}%</div><div class="meta">collected</div></div>
+  <div class="bar mt-3"><i data-w="{{ prog }}"></i></div>
+  <div class="flex justify-between mt-3 meta num"><span>₹{{ collected|floatformat:0 }} collected</span><span>₹{{ pending|floatformat:0 }} pending</span></div></div>
+ <div class="card"><h2>Quick actions</h2>
+  <div class="grid grid-cols-2 gap-2 mt-4">
+   <a class="btn" href="{% url 'attendance' %}">Take attendance</a>
+   <button class="btn ghost" hx-get="{% url 'drawer' 'installment' %}" hx-target="#drawer">Add installment</button>
+   <button class="btn ghost" hx-get="{% url 'drawer' 'student' %}" hx-target="#drawer">Add student</button>
+   <button class="btn ghost" hx-get="{% url 'drawer' 'test' %}" hx-target="#drawer">Create test</button></div></div>
+</div>
+<script>const h=new Date().getHours();document.getElementById("gr").textContent=(h<12?"Good morning":h<17?"Good afternoon":"Good evening")+", {{ user.first_name|default:user.get_username|escapejs }}"</script>
+{% endblock %}
