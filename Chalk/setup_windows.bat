@@ -5,10 +5,9 @@ if not exist venv (py -3.12 -m venv venv 2>nul || python -m venv venv)
 call venv\Scripts\activate
 python -m pip install --upgrade pip
 pip install -r requirements.txt || goto fail
-python tools\make_keys.py || goto fail
 python manage.py makemigrations core --noinput || goto fail
 echo.
-echo SETUP COMPLETE. Back up private.key, then run build.bat
+echo SETUP COMPLETE. Run build.bat next.
 exit /b 0
 :fail
 echo.

@@ -10,7 +10,7 @@ pyinstaller --noconfirm --clean --name Chalk --noconsole ^
   --add-data "core\templates;core\templates" --add-data "core\static;core\static" --add-data "core\migrations;core\migrations" ^
   --collect-submodules core --collect-submodules config --collect-submodules django.contrib ^
   --collect-data django.contrib.admin --hidden-import waitress --hidden-import whitenoise.middleware ^
-  --hidden-import openpyxl --hidden-import cryptography launcher.py
+  --hidden-import openpyxl --collect-all cryptography launcher.py
 if errorlevel 1 (echo BUILD FAILED & exit /b 1)
 copy /Y CLIENT_GUIDE.txt dist\Chalk\ >nul
 echo.
