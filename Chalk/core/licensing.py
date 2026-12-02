@@ -6,7 +6,7 @@ from django.contrib.auth.models import User
 from django.shortcuts import redirect, render
 from django.urls import reverse
 
-PUBLIC_KEY = 'PASTE_PUBLIC_KEY_HERE'   # output of tools/make_keys.py (safe to ship; private.key never ships)
+PUBLIC_KEY = '8N6z9yqbtN1TyrZof9C/IyoKK1L7W8HlpgnWcwpuo84='   # output of tools/make_keys.py (safe to ship; private.key never ships)
 
 def machine_id():
     raw = ''
