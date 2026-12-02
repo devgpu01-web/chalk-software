@@ -6,12 +6,13 @@ jobs:
     defaults:
       run:
         working-directory: Chalk     # the folder name that contains manage.py in your repo
-    steps:
+steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install -r requirements.txt
+      - run: setup_windows.bat
+        shell: cmd
       - run: build.bat
         shell: cmd
       - uses: actions/upload-artifact@v4
