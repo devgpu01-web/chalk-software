@@ -1,12 +1,13 @@
 name: Build Chalk exe
-on: workflow_dispatch          # run it by hand from the Actions tab
+on: workflow_dispatch
+
 jobs:
   build:
     runs-on: windows-latest
     defaults:
       run:
-        working-directory: Chalk     # the folder name that contains manage.py in your repo
-steps:
+        working-directory: Chalk
+    steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
