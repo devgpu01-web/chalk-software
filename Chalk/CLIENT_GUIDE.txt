@@ -1,11 +1,25 @@
 CHALK - Quick guide
 ===================
+FIRST TIME
 1. Copy the Chalk folder to C:\Chalk and make a desktop shortcut to Chalk.exe.
 2. Double-click it. If Windows says "protected your PC", click More info, then Run anyway.
-3. The first time, a page shows a Machine ID. Copy it and send it to your provider.
-4. Paste the activation key you receive and click Activate. Then create your owner username and password.
-5. Next time, just double-click Chalk and sign in. It works without internet.
+3. A page shows a Machine ID. Send it to your provider, then paste the activation key you receive and click Activate.
+4. Create the owner username and password.
+5. Enter your institute name and UPI ID (they appear on receipts and WhatsApp messages).
 
-Your data stays on this computer (%LOCALAPPDATA%\Chalk).
-Every week, open "Data & backup" and download a backup, then copy it to a pen drive.
-To close the program, use "Close Chalk" on the Data & backup page.
+SET UP
+- Batches: add each class with its monthly fee.
+- Students: add each student with the parent's 10-digit WhatsApp number.
+- Fees: use "Create fee plan" to add installments for a whole batch in one go.
+- Staff logins (Owner only): give each teacher or accounts person their own login.
+
+EVERY DAY
+- Attendance: open the batch, tap only the absent students, Save, then send the WhatsApp alerts.
+- Fees: Record payment, download the receipt, send reminders from the Dashboard.
+- Marks: create a test, type the marks, send report cards.
+- Notices: write one message and send it to every parent.
+
+SAFETY
+- Your data stays on this computer (%LOCALAPPDATA%\Chalk) and works without internet.
+- Every week open "Data & backup", download a backup and copy it to a pen drive.
+- To close the program use "Close Chalk" on the Data & backup page.

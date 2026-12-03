@@ -1,4 +1,4 @@
-<div class="card" style="animation:rise 420ms var(--ease)"><div class="flex items-center gap-3"><span class="b b-ok">Saved</span><b>{{ total }} students marked</b></div>
+<div class="card" style="animation:rise 420ms var(--ease)"><div class="flex items-center gap-3"><span class="b b-ok">Saved</span><b>{{ total }} students marked · {{ absent_n }} absent</b></div>
  {% if alerts %}<p class="meta mt-2">Send an alert to each absent student's parent:</p>{% endif %}
  <div class="list">{% for s,link in alerts %}<div class="row"><div class="who grow"><span class="av">{{ s.name|slice:":1" }}</span><b style="font-weight:500">{{ s.name }}</b><span class="b b-bad">Absent</span></div>
   <a class="btn wa" target="_blank" href="{{ link }}">Send WhatsApp alert</a></div>

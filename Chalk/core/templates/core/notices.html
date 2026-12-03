@@ -1,0 +1,19 @@
+{% extends 'core/base.html' %}{% block content %}
+<div><h1>Notices</h1><p class="meta mt-1">Write one message, then send it to each parent on WhatsApp with a single tap.</p></div>
+<form method="get" class="card mt-6 space-y-4">
+ <div><label class="meta block mb-1" for="b">Send to</label>
+  <select id="b" name="batch" class="field" style="max-width:360px"><option value="">All students</option>{% for x in batches %}<option value="{{ x.pk }}" {% if b == x.pk|stringformat:'s' %}selected{% endif %}>{{ x.name }}</option>{% endfor %}</select></div>
+ <div><label class="meta block mb-1" for="msg">Message</label>
+  <textarea id="msg" name="msg" rows="4" class="field" style="min-height:110px;padding-top:10px" placeholder="Type your message here" required>{{ msg }}</textarea>
+  <div class="flex gap-2 flex-wrap mt-2">
+   <button type="button" class="btn ghost sm" onclick="msg.value=this.dataset.t" data-t="Classes will remain closed tomorrow due to a holiday. Regular classes resume the next day.">Holiday</button>
+   <button type="button" class="btn ghost sm" onclick="msg.value=this.dataset.t" data-t="A test will be held on [date]. Please make sure your child comes prepared.">Test reminder</button>
+   <button type="button" class="btn ghost sm" onclick="msg.value=this.dataset.t" data-t="We invite you to a parent-teacher meeting on [date] at [time]. Your presence will be appreciated.">Parent meeting</button>
+   <button type="button" class="btn ghost sm" onclick="msg.value=this.dataset.t" data-t="This is a gentle reminder to pay this month's fee. Kindly ignore this message if you have already paid.">Fee notice</button></div></div>
+ <button class="btn">Prepare messages</button></form>
+{% if msg %}<div class="card mt-6"><h2>{{ rows|length }} parent{{ rows|length|pluralize }} ready</h2>
+ <p class="meta">Tap Send for each parent. WhatsApp opens with the message already written.{% if skipped %} {{ skipped }} student{{ skipped|pluralize }} skipped because there is no valid number.{% endif %}</p>
+ <div class="list mt-2">{% for r in rows %}<div class="row"><div class="who grow"><span class="av">{{ r.s.name|slice:":1" }}</span><span class="font-medium">{{ r.s.name }}</span></div>
+  <a class="btn wa sm" target="_blank" rel="noopener" href="{{ r.wa }}" onclick="this.style.opacity=.55;this.textContent='Sent'">Send</a></div>
+ {% empty %}<div class="empty">No parents with a valid number.</div>{% endfor %}</div></div>{% endif %}
+{% endblock %}

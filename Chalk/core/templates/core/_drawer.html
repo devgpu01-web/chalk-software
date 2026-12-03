@@ -3,9 +3,14 @@
   <div class="flex justify-between items-center mb-6"><h2 class="text-xl font-semibold capitalize">{{ title }}</h2>
    <button class="btn ghost" onclick="this.closest('.ov').remove()">Close</button></div>
   <form hx-post="{{ action }}" hx-target="#drawer" hx-swap="innerHTML" class="space-y-4">
+   {% for e in form.non_field_errors %}<div style="background:#FEE2E2;color:#B91C1C;border-radius:10px;padding:10px 12px;font-weight:500">{{ e }}</div>{% endfor %}
    {% for f in form %}<div><label class="meta block mb-1">{{ f.label }}</label>{{ f }}
+    {% if f.help_text %}<div class="meta" style="margin-top:4px">{{ f.help_text }}</div>{% endif %}
     {% for e in f.errors %}<div style="color:#B91C1C;font-size:13px">{{ e }}</div>{% endfor %}</div>{% endfor %}
    <button class="btn w-full">Save</button>
   </form>
- </div>
-</div>
+  {% if payments %}<div class="mt-6 pt-4" style="border-top:1px solid var(--line)"><h2 style="font-size:15px">Payments recorded</h2>
+   {% for x in payments %}<form class="flex items-center justify-between mt-2 gap-2" hx-post="{{ x.del }}" hx-target="#drawer" onsubmit="return confirm('Delete this payment?')">
+    <span class="num meta">{{ x.p.receipt_no }} · ₹{{ x.p.amount|floatformat:0 }} · {{ x.p.paid_on|date:"d M" }}</span><button class="btn ghost sm" style="color:#B91C1C">Delete</button></form>{% endfor %}</div>{% endif %}
+  {% if delete_url %}<form class="mt-6" hx-post="{{ delete_url }}" hx-target="#drawer" onsubmit="return confirm('Delete this permanently? This cannot be undone.')"><button class="btn ghost w-full" style="color:#B91C1C">Delete</button></form>{% endif %}
+ </div></div>

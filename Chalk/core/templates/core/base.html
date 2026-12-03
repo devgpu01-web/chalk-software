@@ -98,22 +98,26 @@ h2{font-size:17px;font-weight:600;letter-spacing:-.01em;margin:0}
 <aside class="frost hidden lg:flex flex-col fixed inset-y-0 left-0 w-60 p-4 gap-1" style="border-right:1px solid var(--line)">
   <div class="flex items-center gap-3 px-3 py-4"><span class="av" style="background:var(--ink);color:#fff">{{ institute_name|default:"Chalk"|slice:":1"|upper }}</span><b class="text-lg truncate">{{ institute_name|default:"Chalk" }}</b></div>
   <button class="nl" style="border:1px solid var(--line);background:rgba(255,255,255,.6);justify-content:space-between;margin-bottom:8px;cursor:pointer;font:inherit" onclick="openCmd()">Search <kbd class="meta num">Ctrl K</kbd></button>
-  <a class="nl {% if u == 'dashboard' %}on{% endif %}" href="{% url 'dashboard' %}">Dashboard</a>
+  {% if can_fees %}<a class="nl {% if u == 'dashboard' %}on{% endif %}" href="{% url 'dashboard' %}">Dashboard</a>{% endif %}
   <a class="nl {% if u == 'attendance' %}on{% endif %}" href="{% url 'attendance' %}">Attendance</a>
-  <a class="nl {% if u == 'fees' %}on{% endif %}" href="{% url 'fees' %}">Fees</a>
-  <a class="nl {% if u == 'marks' or u == 'marks_entry' %}on{% endif %}" href="{% url 'marks' %}">Marks</a>
-  <a class="nl {% if u == 'directory' %}on{% endif %}" href="{% url 'directory' %}">Batches</a>
-<a class="nl {% if u == 'institute' %}on{% endif %} mt-auto" href="{% url 'institute' %}">Institute details</a>
-  <a class="nl {% if u == 'data' %}on{% endif %}" href="{% url 'data' %}">Data &amp; backup</a>
+  {% if can_fees %}<a class="nl {% if u == 'fees' %}on{% endif %}" href="{% url 'fees' %}">Fees</a>{% endif %}
+  {% if can_marks %}<a class="nl {% if u == 'marks' or u == 'marks_entry' %}on{% endif %}" href="{% url 'marks' %}">Marks</a>{% endif %}
+  <a class="nl {% if u == 'directory' or u == 'student' %}on{% endif %}" href="{% url 'directory' %}">Batches</a>
+  <a class="nl {% if u == 'notices' %}on{% endif %}" href="{% url 'notices' %}">Notices</a>
+  <div class="grow"></div>
+  {% if is_owner %}<a class="nl {% if u == 'users' %}on{% endif %}" href="{% url 'users' %}">Staff logins</a>{% endif %}
+{% if is_owner %}<a class="nl {% if u == 'institute' %}on{% endif %}" href="{% url 'institute' %}">Institute details</a>{% endif %}
+  {% if is_owner %}<a class="nl {% if u == 'data' %}on{% endif %}" href="{% url 'data' %}">Data &amp; backup</a>{% endif %}
   <div class="flex items-center gap-3 px-2 pt-4" style="border-top:1px solid var(--line)"><span class="av">{{ user.get_username|slice:":1"|upper }}</span><div class="grow" style="min-width:0"><div class="font-medium truncate">{{ user.get_full_name|default:user.get_username }}</div><div class="meta">Signed in</div></div><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn ghost sm">Sign out</button></form></div></aside>
 <header class="frost lg:hidden sticky top-0 z-40 px-4 flex items-center justify-between" style="height:52px;border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)"><b class="truncate">{{ institute_name|default:"Chalk" }}</b><div class="flex gap-2"><button class="btn ghost sm" onclick="openCmd()">Search</button><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn ghost sm">Sign out</button></form></div></header>
 <main class="lg:ml-60"><div class="page mx-auto px-4 md:px-8 py-8 pb-28 lg:pb-12" style="max-width:1280px">{% block content %}{% endblock %}</div></main>
 <nav class="frost lg:hidden fixed bottom-0 inset-x-0 z-40 flex" style="border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)">
-  <a class="tab {% if u == 'dashboard' %}on{% endif %}" href="{% url 'dashboard' %}">Dashboard</a>
+  {% if can_fees %}<a class="tab {% if u == 'dashboard' %}on{% endif %}" href="{% url 'dashboard' %}">Dashboard</a>{% endif %}
   <a class="tab {% if u == 'attendance' %}on{% endif %}" href="{% url 'attendance' %}">Attendance</a>
-  <a class="tab {% if u == 'fees' %}on{% endif %}" href="{% url 'fees' %}">Fees</a>
-  <a class="tab {% if u == 'marks' or u == 'marks_entry' %}on{% endif %}" href="{% url 'marks' %}">Marks</a>
+  {% if can_fees %}<a class="tab {% if u == 'fees' %}on{% endif %}" href="{% url 'fees' %}">Fees</a>{% endif %}
+  {% if can_marks %}<a class="tab {% if u == 'marks' or u == 'marks_entry' %}on{% endif %}" href="{% url 'marks' %}">Marks</a>{% endif %}
   <a class="tab {% if u == 'directory' %}on{% endif %}" href="{% url 'directory' %}">Batches</a>
+  <a class="tab {% if u == \'notices\' %}on{% endif %}" href="{% url \'notices\' %}">Notices</a>
 </nav>
 {% endwith %}
 <div id="drawer"></div>
@@ -123,7 +127,7 @@ document.querySelectorAll('[data-count]').forEach(el=>{const to=+el.dataset.coun
  const f=n=>{const k=Math.min((n-t0)/900,1),e=1-Math.pow(1-k,4);el.textContent=p+Math.round(to*e).toLocaleString('en-IN')+u;k<1&&requestAnimationFrame(f)};requestAnimationFrame(f)})</script>
 <div class="cmd" id="cmd" onclick="if(event.target===this)closeCmd()"><div><input id="cq" placeholder="Search pages and actions…" autocomplete="off"><ul id="cl" style="margin:0;padding:6px 0;max-height:50vh;overflow:auto"></ul></div></div>
 <script>
-const CMDS=[['Go to Dashboard','{% url "dashboard" %}'],['Take attendance','{% url "attendance" %}'],['Open Fees','{% url "fees" %}'],['Show overdue fees','{% url "fees" %}?status=overdue'],['Open Marks','{% url "marks" %}'],['Batches & students','{% url "directory" %}'],['Institute name & UPI ID','{% url "institute" %}'],['Data, backup & Excel','{% url "data" %}'],['Add student','{% url "drawer" "student" %}',1],['Add installment','{% url "drawer" "installment" %}',1],['Create test','{% url "drawer" "test" %}',1],['New batch','{% url "drawer" "batch" %}',1]];
+const CMDS=[{% if can_fees %}['Go to Dashboard','{% url "dashboard" %}'],{% endif %}['Take attendance','{% url "attendance" %}'],{% if can_fees %}['Open Fees','{% url "fees" %}'],['Show overdue fees','{% url "fees" %}?status=overdue'],['Create fee plan','{% url "fee_plan" %}',1],['Add installment','{% url "drawer" "installment" %}',1],['Add student','{% url "drawer" "student" %}',1],{% endif %}{% if can_marks %}['Open Marks','{% url "marks" %}'],['Create test','{% url "drawer" "test" %}',1],{% endif %}['Batches & students','{% url "directory" %}'],['Send a notice to parents','{% url "notices" %}'],{% if is_owner %}['New batch','{% url "drawer" "batch" %}',1],['Staff logins','{% url "users" %}'],['Institute name & UPI ID','{% url "institute" %}'],['Data, backup & Excel','{% url "data" %}'],{% endif %}];
 let sel=0,cur=CMDS;const cm=document.getElementById('cmd'),cq=document.getElementById('cq'),cl=document.getElementById('cl');
 function draw(){cl.innerHTML=cur.map((c,i)=>`<li class="${i==sel?'on':''}" data-i="${i}">${c[0]}<small>${c[2]?'Action':'Go'}</small></li>`).join('')||'<li><small>No matches</small></li>'}
 function run(c){if(!c)return;closeCmd();c[2]?htmx.ajax('GET',c[1],'#drawer'):location.href=c[1]}

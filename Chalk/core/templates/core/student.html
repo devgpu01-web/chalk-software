@@ -1,0 +1,26 @@
+{% extends 'core/base.html' %}{% block content %}
+<div><a class="meta" href="{% url 'directory' %}" style="text-decoration:none">&larr; Batches</a></div>
+<div class="flex justify-between items-end flex-wrap gap-3 mt-2">
+ <div class="who"><span class="av lg t0">{{ s.name|slice:":1" }}</span><div><h1>{{ s.name }}</h1>
+  <p class="meta mt-1">{% for x in s.batches.all %}{{ x.name }}{% if not forloop.last %} · {% endif %}{% empty %}No batch{% endfor %} · Joined <span class="num">{{ s.joined_on|date:"d M Y" }}</span>{% if not s.active %} · <b style="color:#B91C1C">Inactive</b>{% endif %}</p></div></div>
+ <div class="flex gap-2">{% if ok %}<a class="btn wa" target="_blank" rel="noopener" href="{{ wa }}">Message parent</a>{% endif %}
+  {% if can_fees %}<button class="btn ghost" hx-get="{% url 'drawer_edit' 'student' s.pk %}" hx-target="#drawer">Edit</button>{% endif %}</div></div>
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+ <div class="card kpi"><div class="meta">Parent WhatsApp</div><div class="num font-semibold mt-1" style="font-size:18px">{{ s.parent_whatsapp }}</div></div>
+ <div class="card kpi"><div class="meta">Attendance, last 30 days</div><div class="v num">{% if att30 is None %}—{% else %}{{ att30 }}%{% endif %}</div></div>
+ <div class="card kpi"><div class="meta">Attendance, overall</div><div class="v num">{% if att_all is None %}—{% else %}{{ att_all }}%{% endif %}</div></div>
+ {% if show_fees %}<div class="card kpi"><div class="meta">Fees due</div><div class="v num">₹{{ due|floatformat:0 }}</div></div>{% endif %}
+</div>
+{% if show_fees %}<div class="card mt-6"><div class="flex justify-between items-center mb-3"><h2>Fees</h2>
+  <button class="btn ghost sm" hx-get="{% url 'drawer' 'installment' %}" hx-target="#drawer">Add installment</button></div>
+ <div class="list">{% if rows %}<div class="fr fh"><div>Installment</div><div style="text-align:right">Balance</div><div>Status</div><div>Actions</div></div>{% endif %}
+  {% for r in rows %}{% include 'core/_fee_row.html' %}{% empty %}<div class="empty">No fees added for this student yet.</div>{% endfor %}</div></div>{% endif %}
+<div class="grid md:grid-cols-2 gap-6 mt-6 items-start">
+ <div class="card"><h2>Recent absences</h2><p class="meta">Last 30 days</p>
+  <div class="list mt-2">{% for a in absent %}<div class="row"><div class="grow num">{{ a.date|date:"D, d M Y" }}</div><span class="meta">{{ a.batch.name }}</span></div>{% empty %}<div class="empty">No absences. Great attendance.</div>{% endfor %}</div></div>
+ <div class="card"><h2>Test results</h2><p class="meta">Latest 12 tests</p>
+  <div class="list mt-2">{% for r in marks %}<div class="row"><div class="grow"><div class="font-medium">{{ r.m.test.title }}</div><div class="meta">{{ r.m.test.batch.name }} · <span class="num">{{ r.m.test.date|date:"d M" }}</span></div></div>
+   <span class="num meta">{{ r.m.score }}/{{ r.m.test.max_marks }}</span><span class="b b-{{ r.cls }} num">{{ r.pct }}%</span></div>
+  {% empty %}<div class="empty">No test results yet.</div>{% endfor %}</div></div>
+</div>
+{% endblock %}

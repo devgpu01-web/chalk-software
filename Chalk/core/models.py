@@ -9,6 +9,7 @@ class Batch(models.Model):
     subject = models.CharField(max_length=80)
     timing = models.CharField(max_length=80, blank=True)
     default_fee = models.DecimalField(default=0, **MONEY)
+    active = models.BooleanField(default=True)
     def __str__(self): return self.name
 
 class Student(models.Model):
@@ -17,6 +18,7 @@ class Student(models.Model):
     phone = models.CharField('Student phone', max_length=15, blank=True)
     parent_whatsapp = models.CharField('Parent WhatsApp (+91)', max_length=15)
     active = models.BooleanField(default=True)
+    joined_on = models.DateField(default=date.today)
     class Meta:
         ordering = ['name']
         indexes = [models.Index(fields=['name'])]

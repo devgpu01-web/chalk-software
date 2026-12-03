@@ -3,6 +3,11 @@ from django.urls import path
 from .auth import ThrottledLogin
 from . import views as v, data_views as dv, licensing as lic
 urlpatterns = [
+    path('students/<int:pk>/', v.student, name='student'),
+    path('notices/', v.notices, name='notices'),
+    path('users/', v.users, name='users'),
+    path('fees/plan/', v.fee_plan, name='fee_plan'),
+    path('delete/<str:kind>/<int:pk>/', v.delete, name='delete'),
     path('institute/', v.institute, name='institute'),
     path('activate/', lic.activate, name='activate'),
     path('setup/', lic.setup, name='setup'),

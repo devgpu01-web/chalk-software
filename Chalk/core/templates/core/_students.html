@@ -1,9 +1,9 @@
 <div class="meta num mt-4 mb-2">{{ n }} student{{ n|pluralize }}</div>
 <div class="card list">{% for r in rows %}<div class="sr">
- <div class="who"><span class="av t{{ r.tone }}">{{ r.s.name|slice:":1" }}</span><div><div class="font-medium truncate">{{ r.s.name }}</div>
+ <div class="who"><span class="av t{{ r.tone }}">{{ r.s.name|slice:":1" }}</span><div style="min-width:0"><a class="font-medium truncate block" href="{% url 'student' r.s.pk %}">{{ r.s.name }}</a>
   <div class="meta truncate">{% for x in r.s.batches.all %}{{ x.name }}{% if not forloop.last %} · {% endif %}{% empty %}No batch{% endfor %}</div></div></div>
  <div class="num meta">{{ r.s.parent_whatsapp }}</div>
- <div>{% if r.due > 0 %}<span class="b b-overdue num">₹{{ r.due|floatformat:0 }} due</span>{% else %}<span class="b b-ok">Fees clear</span>{% endif %}</div>
+ <div>{% if can_fees %}{% if r.due > 0 %}<span class="b b-overdue num">₹{{ r.due|floatformat:0 }} due</span>{% else %}<span class="b b-ok">Fees clear</span>{% endif %}{% endif %}</div>
  <div class="acts">{% if r.wa %}<a class="btn wa sm" target="_blank" rel="noopener" href="{{ r.wa }}">Message</a>{% else %}<span class="meta" title="Edit the student and enter a 10-digit WhatsApp number">No valid number</span>{% endif %}
-  <button class="btn ghost sm" hx-get="{% url 'drawer_edit' 'student' r.s.pk %}" hx-target="#drawer">Edit</button></div></div>
+  {% if can_fees %}<button class="btn ghost sm" hx-get="{% url 'drawer_edit' 'student' r.s.pk %}" hx-target="#drawer">Edit</button>{% endif %}</div></div>
 {% empty %}<div class="empty">No students found.</div>{% endfor %}</div>

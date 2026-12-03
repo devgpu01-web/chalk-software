@@ -1,0 +1,24 @@
+{% extends 'core/base.html' %}{% block content %}
+<div><h1>Staff logins</h1><p class="meta mt-1">Give each teacher or accounts person their own login. Everyone only sees what their role needs.</p></div>
+<div class="card mt-6"><h2>Add a login</h2>
+ <form method="post" class="mt-4">{% csrf_token %}<input type="hidden" name="action" value="create">
+  <div class="grid md:grid-cols-2 gap-4">
+   <div><label class="meta block mb-1">Full name</label><input class="field" name="full" placeholder="e.g. Ritu Sharma"></div>
+   <div><label class="meta block mb-1">Username</label><input class="field" name="username" required autocomplete="off"></div>
+   <div><label class="meta block mb-1">Password (8+ characters)</label><input class="field" type="password" name="password" minlength="8" required autocomplete="new-password"></div>
+   <div><label class="meta block mb-1">Role</label><select class="field" name="role"><option value="teacher">Teacher: attendance and marks</option><option value="accounts">Accounts: fees and students</option><option value="owner">Owner: everything</option></select></div></div>
+  <button class="btn mt-4">Create login</button></form></div>
+<div class="card mt-6"><h2>Who can do what</h2>
+ <div class="list mt-2"><div class="row"><b style="width:90px">Owner</b><span class="meta grow">Everything: dashboard, fees, attendance, marks, batches, notices, staff logins, institute details, backups and Excel.</span></div>
+  <div class="row"><b style="width:90px">Accounts</b><span class="meta grow">Dashboard, fees and receipts, fee plans, students, attendance, notices.</span></div>
+  <div class="row"><b style="width:90px">Teacher</b><span class="meta grow">Attendance, tests and marks, student list (no fees), notices.</span></div></div></div>
+<div class="card mt-6"><h2>All logins</h2>
+ <div class="list mt-2">{% for r in rows %}<div class="row">
+  <div class="grow" style="min-width:160px"><div class="font-medium">{{ r.u.get_full_name|default:r.u.username }}</div><div class="meta">{{ r.u.username }}</div></div>
+  <span class="b {% if r.role == 'owner' %}b-ok{% else %}b-pending{% endif %}">{{ r.role|title }}</span>
+  <span class="b {% if r.u.is_active %}b-paid{% else %}b-overdue{% endif %}">{% if r.u.is_active %}Active{% else %}Disabled{% endif %}</span>
+  <form method="post" class="flex gap-2">{% csrf_token %}<input type="hidden" name="action" value="reset"><input type="hidden" name="id" value="{{ r.u.pk }}">
+   <input class="field" style="width:150px;min-height:36px" type="password" name="password" minlength="8" placeholder="New password" autocomplete="new-password" required><button class="btn ghost sm">Change</button></form>
+  <form method="post">{% csrf_token %}<input type="hidden" name="action" value="toggle"><input type="hidden" name="id" value="{{ r.u.pk }}"><button class="btn ghost sm">{% if r.u.is_active %}Disable{% else %}Enable{% endif %}</button></form></div>
+ {% endfor %}</div></div>
+{% endblock %}

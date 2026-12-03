@@ -1,8 +1,8 @@
 <div class="fr">
- <div class="who"><span class="av">{{ r.i.student.name|slice:":1" }}</span><div>
-  <div class="font-medium truncate">{{ r.i.student.name }}</div>
-  <div class="meta">{{ r.i.title }} · due <span class="num">{{ r.i.due_date|date:"d M" }}</span>{% for p in r.i.payments.all %} · <a class="lnk" target="_blank" title="Download receipt" href="{% url 'receipt' p.pk %}">{{ p.receipt_no }}</a>{% endfor %}</div></div></div>
+ <div class="who"><span class="av">{{ r.i.student.name|slice:":1" }}</span><div style="min-width:0">
+  <a class="font-medium truncate block" href="{% url 'student' r.i.student.pk %}">{{ r.i.student.name }}</a>
+  <div class="meta">{{ r.i.title }} · due <span class="num">{{ r.i.due_date|date:"d M" }}</span> · <a href="#" class="lnk" hx-get="{% url 'drawer_edit' 'installment' r.i.pk %}" hx-target="#drawer">Edit</a>{% for x in r.rc %} · <a class="lnk" target="_blank" title="Download receipt" href="{% url 'receipt' x.p.pk %}">{{ x.p.receipt_no }}</a>{% if r.ok %} <a class="lnk" target="_blank" rel="noopener" title="Send payment confirmation on WhatsApp" href="{{ x.wa }}">send</a>{% endif %}{% endfor %}</div></div></div>
  <div class="num" style="text-align:right"><div class="font-semibold">₹{{ r.i.balance|floatformat:0 }}</div><div class="meta">of ₹{{ r.i.amount|floatformat:0 }}</div></div>
  <div class="st"><span class="b b-{{ r.i.status }}">{{ r.i.status|title }}</span>{% if r.i.status == 'overdue' %}<div class="meta num" style="color:#B91C1C;margin-top:4px">{{ r.late }} day{{ r.late|pluralize }} late</div>{% endif %}</div>
- <div class="acts">{% if r.i.balance > 0 %}<a class="btn wa sm" target="_blank" href="{{ r.wa }}">Remind</a><button class="btn sm" hx-get="{% url 'pay' r.i.pk %}" hx-target="#drawer">Record payment</button>{% endif %}</div>
+ <div class="acts">{% if r.i.balance > 0 %}{% if r.ok %}<a class="btn wa sm" target="_blank" rel="noopener" href="{{ r.wa }}">Remind</a>{% else %}<span class="btn ghost sm" style="opacity:.5;cursor:default" title="Edit the student and add a valid WhatsApp number">No number</span>{% endif %}<button class="btn sm" hx-get="{% url 'pay' r.i.pk %}" hx-target="#drawer">Record payment</button>{% endif %}</div>
 </div>

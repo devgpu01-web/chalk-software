@@ -17,7 +17,7 @@
     e.preventDefault(); send('GET', el.getAttribute('hx-get'), el.getAttribute('hx-target') || '#drawer');
   });
   document.addEventListener('submit', function (e) {
-    var f = e.target.closest('form[hx-post]'); if (!f) return;
+    var f = e.target.closest('form[hx-post]'); if (!f || e.defaultPrevented) return;
     e.preventDefault(); send('POST', f.getAttribute('hx-post'), f.getAttribute('hx-target'), new FormData(f));
   });
   var timers = new WeakMap();

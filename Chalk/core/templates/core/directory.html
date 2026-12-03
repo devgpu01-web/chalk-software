@@ -1,21 +1,24 @@
 {% extends 'core/base.html' %}{% block content %}
-<div class="flex justify-between items-end flex-wrap gap-3"><div><h1>Batches</h1><p class="meta mt-1">Your classes and the students in them.</p></div>
- <div class="flex gap-2"><button class="btn ghost" hx-get="{% url 'drawer' 'batch' %}" hx-target="#drawer">New batch</button>
- <button class="btn" hx-get="{% url 'drawer' 'student' %}" hx-target="#drawer">New student</button></div></div>
+<div class="flex justify-between items-end flex-wrap gap-3"><div><h1>Batches</h1><p class="meta mt-1">{% if arch %}Archived batches and students who have left.{% else %}Your classes and the students in them.{% endif %}</p></div>
+ <div class="flex gap-2 flex-wrap">
+  {% if arch %}<a class="btn ghost" href="{% url 'directory' %}">Back to active</a>{% else %}<a class="btn ghost" href="?show=archived">Show archived</a>{% endif %}
+  {% if is_owner %}<button class="btn ghost" hx-get="{% url 'drawer' 'batch' %}" hx-target="#drawer">New batch</button>{% endif %}
+  {% if can_fees %}<button class="btn" hx-get="{% url 'drawer' 'student' %}" hx-target="#drawer">New student</button>{% endif %}</div></div>
 <div class="card mt-6">
- <div class="br fh fh-row" style="font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)"><div>Batch</div><div style="text-align:right">Students</div><div>Attendance (7 days)</div><div style="text-align:right">Fee / month</div><div></div></div>
+ <div class="br fh" style="font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)"><div>Batch</div><div style="text-align:right">Students</div><div>Attendance (7 days)</div><div style="text-align:right">Fee / month</div><div></div></div>
  <div class="list">{% for c in cards %}<div class="br">
-  <div style="min-width:0"><a class="font-medium" style="color:var(--blue)" href="?batch={{ c.b.pk }}#students" title="Show students of this batch">{{ c.b.name }}</a><div class="meta truncate">{{ c.b.subject }}{% if c.b.timing %} · {{ c.b.timing }}{% endif %}</div></div>
+  <div style="min-width:0"><a class="font-medium" style="color:var(--blue)" href="?batch={{ c.b.pk }}{% if arch %}&show=archived{% endif %}#students" title="Show students of this batch">{{ c.b.name }}</a><div class="meta truncate">{{ c.b.subject }}{% if c.b.timing %} · {{ c.b.timing }}{% endif %}</div></div>
   <div class="num" style="text-align:right">{{ c.n }}</div>
   <div>{% if c.avg is None %}<span class="meta">No data yet</span>{% else %}<span class="b b-{{ c.cls }} num">{{ c.avg }}%</span>{% endif %}</div>
   <div class="num" style="text-align:right">₹{{ c.b.default_fee|floatformat:0 }}</div>
-  <div style="text-align:right"><button class="btn ghost sm" hx-get="{% url 'drawer_edit' 'batch' c.b.pk %}" hx-target="#drawer">Edit</button></div></div>
- {% empty %}<div class="empty">No batches yet. Tap <b>New batch</b> to add your first one.</div>{% endfor %}</div></div>
+  <div style="text-align:right">{% if is_owner %}<button class="btn ghost sm" hx-get="{% url 'drawer_edit' 'batch' c.b.pk %}" hx-target="#drawer">Edit</button>{% endif %}</div></div>
+ {% empty %}<div class="empty">{% if arch %}No archived batches.{% else %}No batches yet. Tap <b>New batch</b> to add your first one.{% endif %}</div>{% endfor %}</div></div>
 <form method="get" id="students" class="flex gap-3 flex-wrap items-center mt-10">
- <h2 class="grow" style="font-size:22px">Students</h2>
+ <h2 class="grow" style="font-size:22px">{% if arch %}Inactive students{% else %}Students{% endif %}</h2>
+ {% if arch %}<input type="hidden" name="show" value="archived">{% endif %}
  <select name="batch" class="field" style="width:auto;min-width:210px" onchange="this.form.submit()"><option value="">All batches</option>
   {% for c in cards %}<option value="{{ c.b.pk }}" {% if b == c.b.pk|stringformat:'s' %}selected{% endif %}>{{ c.b.name }}</option>{% endfor %}</select>
- <input class="field" style="width:min(300px,100%)" name="q" value="{{ q }}" placeholder="Search name or phone" autocomplete="off" hx-get="{% url 'directory' %}" hx-trigger="input changed delay:200ms" hx-target="#list" hx-include="[name=batch]">
+ <input class="field" style="width:min(300px,100%)" name="q" value="{{ q }}" placeholder="Search name or phone" autocomplete="off" hx-get="{% url 'directory' %}" hx-trigger="input changed delay:200ms" hx-target="#list" hx-include="[name=batch],[name=show]">
 </form>
 <div id="list">{% include 'core/_students.html' %}</div>
 {% endblock %}

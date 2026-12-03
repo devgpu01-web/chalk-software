@@ -7,12 +7,16 @@
  <div class="card kpi lift"><div class="lbl meta"><i class="dot" style="background:#6E6E73"></i>Active students</div><div class="v num" data-count="{{ active }}">{{ active }}</div></div>
 </div>
 <div class="card mt-6">
- <div class="flex justify-between items-center mb-4"><div><h2>Overdue fees</h2><p class="meta">Oldest first. Remind the parent or record a payment.</p></div>
+ <div class="flex justify-between items-center mb-4"><div><h2>Overdue fees{% if overdue_n %} <span class="b b-overdue num">{{ overdue_n }}</span>{% endif %}</h2><p class="meta">Oldest first. Remind the parent or record a payment.</p></div>
   <a class="btn ghost sm" href="{% url 'fees' %}?status=overdue">View all</a></div>
  <div class="list">
   {% if rows %}<div class="fr fh"><div>Student</div><div style="text-align:right">Balance</div><div>Status</div><div>Actions</div></div>{% endif %}
   {% for r in rows %}{% include 'core/_fee_row.html' %}{% empty %}<div class="empty"><b class="block" style="color:var(--ink)">All caught up</b>No overdue fees right now.</div>{% endfor %}</div>
 </div>
+{% if soon %}<div class="card mt-6">
+ <div class="mb-4"><h2>Due in the next 7 days</h2><p class="meta">Send a gentle reminder before the due date.</p></div>
+ <div class="list"><div class="fr fh"><div>Student</div><div style="text-align:right">Balance</div><div>Status</div><div>Actions</div></div>
+  {% for r in soon %}{% include 'core/_fee_row.html' %}{% endfor %}</div></div>{% endif %}
 <div class="grid md:grid-cols-2 gap-6 mt-6 items-start">
  <div class="card"><h2>Monthly collection</h2>
   <div class="flex justify-between items-end mt-4"><div class="num text-2xl font-semibold">{{ prog }}%</div><div class="meta">collected</div></div>
@@ -21,9 +25,9 @@
  <div class="card"><h2>Quick actions</h2>
   <div class="grid grid-cols-2 gap-2 mt-4">
    <a class="btn" href="{% url 'attendance' %}">Take attendance</a>
-   <button class="btn ghost" hx-get="{% url 'drawer' 'installment' %}" hx-target="#drawer">Add installment</button>
+   <button class="btn ghost" hx-get="{% url 'fee_plan' %}" hx-target="#drawer">Create fee plan</button>
    <button class="btn ghost" hx-get="{% url 'drawer' 'student' %}" hx-target="#drawer">Add student</button>
-   <button class="btn ghost" hx-get="{% url 'drawer' 'test' %}" hx-target="#drawer">Create test</button></div></div>
+   <a class="btn ghost" href="{% url 'notices' %}">Send a notice</a></div></div>
 </div>
 <script>const h=new Date().getHours();document.getElementById("gr").textContent=(h<12?"Good morning":h<17?"Good afternoon":"Good evening")+", {{ user.first_name|default:user.get_username|escapejs }}"</script>
 {% endblock %}

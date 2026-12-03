@@ -1,25 +1,21 @@
 name: Build Chalk exe
-on: workflow_dispatch
-
+on: workflow_dispatch          # run it by hand from the Actions tab
 jobs:
   build:
     runs-on: windows-latest
     defaults:
       run:
-        working-directory: Chalk
+        working-directory: Chalk     # the folder name that contains manage.py in your repo
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: setup_windows.bat
-        shell: cmd
+      - run: pip install -r requirements.txt
+      - run: python tools/fetch_assets.py
       - run: build.bat
-        shell: cmd
-      - name: Build single Setup.exe installer
-        run: iscc installer.iss
         shell: cmd
       - uses: actions/upload-artifact@v4
         with:
-          name: Chalk-Installer
-          path: Chalk/installer_output/Chalk_Setup.exe
+          name: Chalk-windows
+          path: Chalk/dist/Chalk

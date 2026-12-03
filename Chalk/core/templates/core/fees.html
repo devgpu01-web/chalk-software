@@ -1,6 +1,6 @@
 {% extends 'core/base.html' %}{% block content %}
 <div class="flex justify-between items-end flex-wrap gap-3"><div><h1>Fees</h1><p class="meta mt-1">Track installments, record payments and send reminders.</p></div>
- <button class="btn" hx-get="{% url 'drawer' 'installment' %}" hx-target="#drawer">Add installment</button></div>
+ <div class="flex gap-2"><button class="btn ghost" hx-get="{% url 'drawer' 'installment' %}" hx-target="#drawer">Add installment</button><button class="btn" hx-get="{% url 'fee_plan' %}" hx-target="#drawer">Create fee plan</button></div></div>
 <div class="seg mt-6">
  <a class="{% if not st %}on{% endif %}" href="?">All</a><a class="{% if st == 'pending' %}on{% endif %}" href="?status=pending">Pending</a>
  <a class="{% if st == 'partial' %}on{% endif %}" href="?status=partial">Partial</a><a class="{% if st == 'overdue' %}on{% endif %}" href="?status=overdue">Overdue</a><a class="{% if st == 'paid' %}on{% endif %}" href="?status=paid">Paid</a></div>

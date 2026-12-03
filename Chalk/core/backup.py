@@ -35,10 +35,10 @@ def export_workbook(month, to=None):
                 if isinstance(cell.value, str) and cell.value.startswith('='): cell.data_type = 's'
         ws.freeze_panes = 'A2'
         for i, h in enumerate(head, 1): ws.column_dimensions[ws.cell(1, i).column_letter].width = max(14, len(h) + 4)
-    sheet('Batches', ['name', 'subject', 'timing', 'default_fee'],
-          [[b.name, b.subject, b.timing, float(b.default_fee)] for b in Batch.objects.all()])
-    sheet('Students', ['name', 'batches', 'phone', 'parent_whatsapp', 'active'],
-          [[s.name, ', '.join(b.name for b in s.batches.all()), s.phone, s.parent_whatsapp, 'Yes' if s.active else 'No'] for s in Student.objects.prefetch_related('batches')])
+    sheet('Batches', ['name', 'subject', 'timing', 'default_fee', 'active'],
+          [[b.name, b.subject, b.timing, float(b.default_fee), 'Yes' if b.active else 'No'] for b in Batch.objects.all()])
+    sheet('Students', ['name', 'batches', 'phone', 'parent_whatsapp', 'active', 'joined_on'],
+          [[s.name, ', '.join(b.name for b in s.batches.all()), s.phone, s.parent_whatsapp, 'Yes' if s.active else 'No', s.joined_on] for s in Student.objects.prefetch_related('batches')])
     insts = Installment.objects.select_related('student').prefetch_related('payments')
     sheet('Installments', ['student', 'parent_whatsapp', 'title', 'amount', 'due_date', 'paid', 'balance'],
           [[i.student.name, i.student.parent_whatsapp, i.title, float(i.amount), i.due_date, float(i.paid), float(i.balance)] for i in insts])
@@ -71,10 +71,11 @@ def import_workbook(f):
     stu = lambda r: Student.objects.filter(name=r['student'], parent_whatsapp=str(r['parent_whatsapp'])).first()
     with transaction.atomic():
         for r in rows('Batches'):
-            Batch.objects.update_or_create(name=r['name'], defaults=dict(subject=r['subject'] or '', timing=r['timing'] or '', default_fee=r['default_fee'] or 0)); bump('Batches')
+            Batch.objects.update_or_create(name=r['name'], defaults=dict(subject=r['subject'] or '', timing=r['timing'] or '', default_fee=r['default_fee'] or 0, active=str(r.get('active') or 'Yes').lower() in ('yes', 'true', '1'))); bump('Batches')
         for r in rows('Students'):
             s, _ = Student.objects.update_or_create(name=r['name'], parent_whatsapp=str(r['parent_whatsapp']),
                 defaults=dict(phone=str(r['phone'] or ''), active=str(r['active']).lower() in ('yes', 'true', '1')))
+            if r.get('joined_on'): s.joined_on = _d(r['joined_on']); s.save()
             s.batches.set(Batch.objects.filter(name__in=[x.strip() for x in str(r['batches'] or '').split(',') if x.strip()])); bump('Students')
         for r in rows('Installments'):
             if stu(r): Installment.objects.update_or_create(student=stu(r), title=r['title'], due_date=_d(r['due_date']), defaults=dict(amount=r['amount'])); bump('Installments')
